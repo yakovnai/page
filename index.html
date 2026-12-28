@@ -35,12 +35,11 @@ h1{font-size:clamp(63px,7.4vw,111px);line-height:1.04;letter-spacing:-.053em;mar
 .contacts #tg{padding:13px 23px;border-radius:50px;background:var(--lime);color:#0c1811;font-weight:600}
 .contacts #tg:hover{background:white}
 .contacts a:not(#tg){border-bottom:1px solid #7a8892;white-space:nowrap}
-.profiles{display:flex;align-items:center;gap:24px}
-.profiles a{gap:5px}
-.profiles a::after{content:"↗";font-size:.9em;color:var(--lime)}
+.contacts .linkedin{gap:5px}
+.contacts .linkedin::after{content:"↗";font-size:.9em;color:var(--lime)}
 @media(min-width:681px) and (max-width:940px){
- .contacts{gap:18px}
- .profiles{flex-basis:100%;justify-content:center}
+ .contacts{font-size:14px;gap:14px}
+ .contacts #tg{padding:12px 15px}
 }
 .content{padding:0 0 60px}
 .tabs{margin-bottom:21px;gap:14px;flex-wrap:wrap}
@@ -107,7 +106,7 @@ summary h3,.sub{text-wrap:pretty}
  .intro{font-size:17px;line-height:1.46;max-width:95%;text-wrap:pretty}
  .contacts{gap:15px;font-size:14px;margin-top:25px;display:grid;grid-template-columns:auto auto;justify-items:center}
  .contacts #tg{grid-column:1/-1;padding:12px 21px}
- .profiles{grid-column:1/-1;gap:26px}
+ .contacts .linkedin{grid-column:1/-1}
  .contacts a:not(#tg){min-height:24px}
  .modes{width:100%;gap:16px}.modes button{font-size:clamp(15px,4.35vw,20px)}
  .modes button[aria-pressed=true]:before{margin:0 6px 3px 0;width:6px;height:6px}
@@ -167,10 +166,7 @@ h1.focused #glitch,.quiet #glitch,h1:hover #glitch{opacity:0}
 <a href="https://t.me/yakovnai" id="tg"><span></span> ↗</a>
 <a id="cv" download><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span></span></a>
 <a href="mailto:yakovnai@gmail.com">yakovnai@gmail.com</a>
-<div class="profiles">
-<a href="https://www.linkedin.com/in/yakov-naymilov-40688711b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-<a href="https://hh.ru/resume/875d6033ff0fe597070039ed1f693776546f6f" target="_blank" rel="noopener noreferrer">hh.ru</a>
-</div>
+<a class="linkedin" href="https://www.linkedin.com/in/yakov-naymilov-40688711b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
 </div>
 </div>
 </section>
