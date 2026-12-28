@@ -28,13 +28,20 @@ nav [aria-pressed=true]{background:#202a20;color:var(--lime)}
 #wave{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
 .role{font:15px/1.5 var(--mono);color:var(--lime);text-shadow:0 2px 7px #070b0c}
 .role:before{content:'> ';font-weight:bold}
-h1{font-size:clamp(63px,7.4vw,111px);line-height:1.04;letter-spacing:-.053em;margin:15px auto 20px;font-weight:650;text-shadow:0 2px 14px #0c101460}
+h1{font-size:clamp(63px,7.4vw,111px);line-height:1.04;letter-spacing:-.053em;margin:15px auto 20px;font-weight:650}
 .intro{font-size:clamp(19px,1.6vw,23px);line-height:1.43;letter-spacing:-.012em;margin:0 auto;max-width:33em;color:#e2e8ef;text-wrap:balance;text-shadow:0 2px 8px #080c10}
 .contacts{justify-content:center;gap:24px;flex-wrap:wrap;margin-top:29px;font-size:16px}
 .contacts a{gap:8px}
-.contacts a:first-child{padding:13px 23px;border-radius:50px;background:var(--lime);color:#0c1811;font-weight:600}
-.contacts a:first-child:hover{background:white}
-.contacts a+a{border-bottom:1px solid #7a8892}
+.contacts #tg{padding:13px 23px;border-radius:50px;background:var(--lime);color:#0c1811;font-weight:600}
+.contacts #tg:hover{background:white}
+.contacts a:not(#tg){border-bottom:1px solid #7a8892;white-space:nowrap}
+.profiles{display:flex;align-items:center;gap:24px}
+.profiles a{gap:5px}
+.profiles a::after{content:"↗";font-size:.9em;color:var(--lime)}
+@media(min-width:681px) and (max-width:940px){
+ .contacts{gap:18px}
+ .profiles{flex-basis:100%;justify-content:center}
+}
 .content{padding:0 0 60px}
 .tabs{margin-bottom:21px;gap:14px;flex-wrap:wrap}
 .modes{gap:27px}
@@ -99,13 +106,16 @@ summary h3,.sub{text-wrap:pretty}
  h1{font-size:11.2vw;margin:15px auto 19px;letter-spacing:-.052em}
  .intro{font-size:17px;line-height:1.46;max-width:95%;text-wrap:pretty}
  .contacts{gap:15px;font-size:14px;margin-top:25px;display:grid;grid-template-columns:auto auto;justify-items:center}
- .contacts a:first-child{grid-column:1/-1;padding:12px 21px}
+ .contacts #tg{grid-column:1/-1;padding:12px 21px}
+ .profiles{grid-column:1/-1;gap:26px}
+ .contacts a:not(#tg){min-height:24px}
  .modes{width:100%;gap:16px}.modes button{font-size:clamp(15px,4.35vw,20px)}
  .modes button[aria-pressed=true]:before{margin:0 6px 3px 0;width:6px;height:6px}
  #all{font-size:13px}.tabs{gap:10px}.sub{font-size:16px}.content{padding-bottom:26px}
  .period{min-height:26px}.period svg{width:25px;height:25px}summary{gap:14px}
 }
 @media(max-width:385px){
+ .contacts{font-size:13px;gap:12px 9px}
  .brand:before{display:none}.tools{gap:4px}nav button{min-width:31px}.modes{gap:11px}
  .modes button{font-size:14px}.role{font-size:11px}.intro{font-size:16px}
 }
@@ -118,16 +128,11 @@ h1{position:relative;width:fit-content;max-width:100%;isolation:isolate;white-sp
 #glitch{transition:opacity .52s ease-in-out;mix-blend-mode:screen}
 #glitch i{display:block;opacity:0;text-shadow:none;will-change:transform}
 #glitch i:after{content:attr(data-text)}
-#glitch i:first-child{opacity:.6;filter:blur(.025em);text-shadow:-.08em 0 .04em #adecfd99,.1em 0 .05em #c4fd9e66;color:#eefbffb0}
 h1.focused #glitch,.quiet #glitch,h1:hover #glitch{opacity:0}
-h1.focused #name,.quiet #name,h1:hover #name{filter:none!important}
 .intro,.role{position:relative;text-shadow:0 1px 7px #060a0e,0 0 14px #060a0e}
-/* A small colour split follows the same focus transition as the original smear. */
-#name{text-shadow:0 2px 14px #0c101460}
-.dust #name{transition:filter .24s,text-shadow .24s}
 .dust h1:is(:hover,.focused,.quiet) #name{transition-duration:.68s;transition-timing-function:ease-in-out}
 .dust h1:is(:hover,.focused,.quiet) #glitch{transition-duration:.62s}
-.dust #name{ text-shadow:calc(-1 * var(--split, .019em)) 0 .004em #ff448bb0,var(--split, .019em) 0 .004em #3be8ffdc,0 2px 14px #0c101460}
+.dust #name{transition:text-shadow .24s;text-shadow:calc(-1 * var(--split, .01em)) 0 #ff448b99,var(--split, .01em) 0 #3be8ffb0}
 .dust h1:is(:hover,.focused,.quiet) #name{ text-shadow:none }
 @media(max-width:980px){
 .inner{padding:55px 0 60px}
@@ -162,6 +167,10 @@ h1.focused #name,.quiet #name,h1:hover #name{filter:none!important}
 <a href="https://t.me/yakovnai" id="tg"><span></span> ↗</a>
 <a id="cv" download><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span></span></a>
 <a href="mailto:yakovnai@gmail.com">yakovnai@gmail.com</a>
+<div class="profiles">
+<a href="https://www.linkedin.com/in/yakov-naymilov-40688711b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+<a href="https://hh.ru/resume/875d6033ff0fe597070039ed1f693776546f6f" target="_blank" rel="noopener noreferrer">hh.ru</a>
+</div>
 </div>
 </div>
 </section>
@@ -847,7 +856,7 @@ function motionLabel(){
  for(const el of glitch.children)el.dataset.text=data[lang].name;
 }
 // Keep the native heading as the only readable text. Every displaced strip is decorative.
-const bands=Array.from({length:9},()=>glitch.appendChild(document.createElement('i')));
+const bands=Array.from({length:8},()=>glitch.appendChild(document.createElement('i')));
 let bandFrame=-1;
 function glitchFrame(){
  const frame=Math.floor(time*13);
@@ -856,14 +865,9 @@ function glitchFrame(){
  const seed=k=>{const v=Math.sin(k*64.823+43.71)*9437.42;return v-Math.floor(v)};
  const burst=seed(Math.floor(frame/3))>.72;
  const gain=(burst?1.12:.56)*.94;
- const drift=Math.sin(time*2.7)+.4*Math.sin(time*5.7);
- const blur=(.0035+.0055*gain+.002*drift);
- title.style.setProperty('--split',(.015+.007*gain+.002*drift)+'em');
- $('#name').style.filter='blur('+blur+'em)';
- bands[0].style.transform='translateX('+(drift*.045*gain)+'em) scaleX('+(1+.033*gain)+')';
- bands[0].style.opacity=.31+.23*gain;
- for(let i=1;i<bands.length;i++){
- const piece=bands[i],k=frame*21+i;
+ title.style.setProperty('--split',(.008+.003*gain)+'em');
+ for(let i=1;i<=bands.length;i++){
+ const piece=bands[i-1],k=frame*21+i;
  const pos=12+seed(k)*72;
  const size=i<4?2.5+seed(k+40)*8:.65+seed(k+40)*1.9;
  const shift=(seed(k+70)-.5)*gain*(i<4?.18:.61);
