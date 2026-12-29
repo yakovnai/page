@@ -335,7 +335,7 @@ function render(){
  if(file)path+='<wbr><span>'+file.name+'</span>'
  $('path').classList.toggle('inner',inTree)
  $('path').innerHTML=path
- const nav=inTree||history.state?.previous?`<div class="filebar">${backButton()}</div>`:''
+ const nav=inTree?`<div class="filebar">${backButton()}</div>`:''
  $('view').innerHTML=file?page(j,id,history.state?.chapter??0):nav+directory(j,inside)
  $('lang').value=lang
  document.documentElement.lang=lang
