@@ -40,6 +40,7 @@ tbody tr:hover a{color:#b22d14}
 article{max-width:970px}
 .filebar{border-block:1px solid var(--line);padding:12px 0;margin-bottom:28px;display:flex;flex-wrap:wrap;gap:12px 36px;align-items:center;font-size:15px}
 .filebar a[download]{margin-left:auto}
+[data-back]:disabled{color:#706f68;text-decoration:none;cursor:default}
 .body{line-height:1.6;max-width:76ch;overflow-wrap:anywhere}
 .body p{margin:0 0 1em}.body>img{display:block;width:min(100%,620px);margin:0}
 .body strong.selected{background:var(--mark);scroll-margin:2em}
@@ -291,9 +292,12 @@ function directory(j,inside){
  return `<tr><td><a href="${f.href}"${attrs}>${f.icon}<span>${f.name}</span></a></td><td>${f.desc}</td><td>${f[col]??'—'}</td></tr>`
  }).join('')}</tbody></table>`
 }
-function page(j,id,time,up){
+function backButton(){
+ const canReturn=history.state?.previous||history.length>1
+ return `<button type="button" data-back${canReturn?'':' disabled'}>← ${copies[lang].meta[4]}</button>`
+}
+function page(j,id,time){
  const c=companies[j],m=copies[lang].meta,w=language[lang]
- const back=link('← '+m[4],up).replace('<a ','<a data-back ')
  const paragraphs=lines=>lines.map(s=>`<p>${s}</p>`).join('')
  const projectLink=k=>link(projectTitle(k,lang),'#'+projectPath(k))
  let body='',bar='',panel=''
@@ -313,7 +317,7 @@ function page(j,id,time,up){
   const selected=selectedProject()
   body=c.items.map(k=>`<p id="${ids[k]}"><strong${selected===ids[k]?' class="selected"':''}>${projectTitle(k,lang)}</strong><br>${projectText(k,lang)}</p>`).join('')
  }else body=paragraphs([projectText(6,lang)])
- return `<article><div class="filebar">${back}${bar}</div><div class="body" id="reading"${panel}>${body}</div></article>`
+ return `<article><div class="filebar">${backButton()}${bar}</div><div class="body" id="reading"${panel}>${body}</div></article>`
 }
 function render(){
  const [top,second,third]=location.hash.slice(1).split('?')[0].split('/')
@@ -321,25 +325,25 @@ function render(){
  const inside=j===2&&second==='my-city'
  const id=c?(inside?third:second):top
  const file=id&&fileRows(j,inside).find(f=>f.href==='#'+(c?(inside?cityDir:top+'/'):'')+id)
- const up=inside?'#'+cityDir:c?'#'+top+'/':'#/'
  const inTree=!!c||!!file,root='yakovnai.ru/'
  let path=inTree?link(root,'#/'):root
  if(c)path+=inside||file?link(top+'/','#'+top+'/'):top+'/'
  if(inside){
   const dir=fileRows(j,false).at(-1).name
-  path+=file?link(dir,up):dir
+  path+=file?link(dir,'#'+cityDir):dir
  }
  if(file)path+='<wbr><span>'+file.name+'</span>'
  $('path').classList.toggle('inner',inTree)
  $('path').innerHTML=path
- $('view').innerHTML=file?page(j,id,history.state?.chapter??0,up):directory(j,inside)
+ const nav=inTree||history.state?.previous?`<div class="filebar">${backButton()}</div>`:''
+ $('view').innerHTML=file?page(j,id,history.state?.chapter??0):nav+directory(j,inside)
  $('lang').value=lang
  document.documentElement.lang=lang
  document.title=profile[lang].name+' — '+$('path').textContent
  soundLabel()
 }
 // Each visit has its own reading length and scroll offset. Tab changes do not
-// add navigation entries. Direct links fall back to the parent directory.
+// add navigation entries. Only the breadcrumbs navigate by directory level.
 history.scrollRestoration='manual'
 function saveEntry(props){
  history.replaceState({...history.state,...props},'',location.href)
@@ -376,7 +380,6 @@ document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]')
  if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return
  e.preventDefault()
- if(a.hasAttribute('data-back')&&history.state?.previous){history.back();return}
  visit(a.getAttribute('href'))
 })
 $('lang').onchange=e=>{lang=e.target.value;save('lang',lang);render()}
@@ -387,6 +390,7 @@ $('view').onchange=e=>{
 }
 $('view').onclick=e=>{
  const b=e.target.closest('button')
+ if(b?.hasAttribute('data-back')){history.back();return}
  if(b?.hasAttribute('data-tab')){chapter(+b.dataset.tab);return}
  if(!e.target.closest('a')&&!window.getSelection()?.toString())e.target.closest('tbody tr')?.querySelector('a')?.click()
 }
