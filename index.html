@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Яков Наймилов — Index of /yakovnai/</title>
+<title>Яков Наймилов — yakovnai.ru/</title>
 <meta name="description" content="Яков Наймилов, бизнес-аналитик. Проекты, опыт работы, контакты и резюме.">
 <style>
 :root{--ink:#231f1d;--link:#183fa9;--line:#9f9d94;--paper:#fffefa;--mark:#ffec8d;--mono:Menlo,Consolas,'Liberation Mono',monospace}
@@ -14,7 +14,7 @@ button,select{background:transparent;padding:0;border:0}button{text-align:inheri
 a:hover,button:hover,select:hover{color:#c63918}
 :focus-visible{outline:2px dotted currentColor;outline-offset:3px}
 svg{display:block}button svg{pointer-events:none}
-main{width:min(92%,970px);margin:clamp(32px,9vh,120px) auto 52px}
+main{width:min(92%,970px);margin:clamp(32px,9vh,120px) auto 52px min(4%,40px)}
 header,.tools{display:flex;align-items:center;gap:14px}
 header{justify-content:space-between;margin-bottom:28px}
 h1{margin:0;font:bold 21px/1.35 var(--mono);overflow-wrap:anywhere}
@@ -41,7 +41,8 @@ article{max-width:970px}
 .filebar{border-block:1px solid var(--line);padding:12px 0;margin-bottom:28px;display:flex;flex-wrap:wrap;gap:12px 36px;align-items:center;font-size:15px}
 .filebar a[download]{margin-left:auto}
 .body{line-height:1.6;max-width:76ch;overflow-wrap:anywhere}
-.body p{margin:0 0 1em}.body>img{display:block;width:min(100%,620px);margin:auto}
+.body p{margin:0 0 1em}.body>img{display:block;width:min(100%,620px);margin:0}
+.body strong.selected{background:var(--mark);scroll-margin:2em}
 .body ul{padding-left:1.3em;list-style-type:square;margin:0 0 1.2em}
 .body li{padding-left:.2em;margin-bottom:.65em}
 .body .contact{margin-bottom:.25em}.contact+ul li,.projects li{margin-bottom:.18em}
@@ -52,7 +53,7 @@ article{max-width:970px}
 .tabs button[aria-selected=true]{color:var(--ink);background:var(--mark);text-decoration:none}
 @media(max-width:690px){
 body{font-size:14px}
-main{margin:31px auto;width:93%}h1{font-size:17px}header{gap:5px;margin-bottom:21px}
+main{margin:31px 3.5%;width:93%}h1{font-size:17px}header{gap:5px;margin-bottom:21px}
 .tools{font-size:13px;gap:4px}td,th{padding-inline:2px}td a{gap:5px}td svg{width:17px}
 th:first-child{width:36%}th:last-child{width:24%}
 td{padding-block:12px}.filebar{font-size:13px}
@@ -119,7 +120,7 @@ ru:{
  'Ведущий бизнес-аналитик. Мобильное приложение, финансы, закупки и анализ данных. SQL, JupyterHub, Python, pandas.',
  'Руководство командой, ИИ-агенты, разработка системы парковки и ИТ-решений для местного бизнеса.'
  ],
- contacts:'Контакты',download:'Скачать резюме (PDF)',projects:'проекты',all:'все проекты.txt',description:'описание.txt',full:'Полный текст',short:'30 секунд',pics:['Карта предложений жителей','Идеи для выбранного дома'],
+ contacts:'Контакты',download:'Скачать резюме (PDF)',projects:'проекты',description:'описание.txt',full:'Полный текст',short:'30 секунд',pics:['Карта предложений жителей','Идеи для выбранного дома'],
  l1:'На линии L1 самостоятельно создал базу знаний и шаблоны ответов. Описал решения для 90% проблем. Число заявок сократилось на 50%, трудозатраты на поддержку — на 75%.',
  systems:'Сопровождал закупки в SAP MM и интеграцию с Coupa. Консультировал по LIMS и TMS/SCM, участвовал в разработке ERP.',
  lead:'Работал над сайтом и мобильным приложением, финансовыми процессами и закупками. Анализировал данные с помощью SQL, Python и pandas в JupyterHub.'
@@ -128,7 +129,7 @@ en:{
  start:'My name is Yakov Naimilov.',photo:'My photo',hook:'What do a [milk tanker](milk) and a [mobile app](0) have in common?',answer:'I’ve worked on both.',
  intro:'I’m a business analyst.',companies:['Danone Russia','Beeline · VimpelCom','Freelance'],since:'since 2025',
  work:['Business systems analyst. SAP MM support (L2–L3), BPMN, LIMS and TMS/SCM consulting, ERP development.','Senior business analyst. Mobile app development, finance, procurement and data analysis. SQL, JupyterHub, Python, pandas.','Team leadership, AI agents, parking system development and IT solutions for local businesses.'],
- contacts:'Contact',download:'Download résumé (PDF)',projects:'projects',all:'all projects.txt',description:'description.txt',full:'Full text',short:'30 seconds',pics:['Map of residents’ suggestions','Ideas for the selected building'],
+ contacts:'Contact',download:'Download résumé (PDF)',projects:'projects',description:'description.txt',full:'Full text',short:'30 seconds',pics:['Map of residents’ suggestions','Ideas for the selected building'],
  l1:'I built a knowledge base and wrote response templates for L1 support. The knowledge base covered 90% of issues. Ticket volume fell by 50% and support effort by 75%.',
  systems:'I supported procurement in SAP MM and its integration with Coupa, advised on LIMS and TMS/SCM and contributed to ERP development.',
  lead:'I worked on the website and mobile app, financial processes and procurement. I analysed data with SQL, Python and pandas in JupyterHub.'
@@ -137,7 +138,7 @@ fr:{
  start:'Je m’appelle Yakov Naimilov.',photo:'Ma photo',hook:'Quel est le point commun entre un [camion de collecte de lait](milk) et une [application mobile](0) ?',answer:'J’ai travaillé sur les deux.',
  intro:'Je suis analyste métier.',companies:['Danone Russia','Beeline · VimpelCom','Indépendant'],since:'depuis 2025',
  work:['Analyste des systèmes métiers. Support SAP MM (L2–L3), BPMN, conseil en LIMS et TMS/SCM, développement ERP.','Analyste métier senior. Application mobile, finances, achats et analyse de données. SQL, JupyterHub, Python, pandas.','Gestion d’équipe, agents IA, développement d’un système de stationnement et solutions informatiques pour les entreprises locales.'],
- contacts:'Contact',download:'Télécharger mon CV (PDF)',projects:'projets',all:'tous les projets.txt',description:'description.txt',full:'Texte intégral',short:'30 secondes',pics:['Carte des propositions','Idées pour le bâtiment choisi'],
+ contacts:'Contact',download:'Télécharger mon CV (PDF)',projects:'projets',description:'description.txt',full:'Texte intégral',short:'30 secondes',pics:['Carte des propositions','Idées pour le bâtiment choisi'],
  l1:'J’ai créé une base de connaissances et des réponses types pour le support L1. La base couvrait 90 % des problèmes. Le nombre de demandes a baissé de 50 % et le temps consacré au support de 75 %.',
  systems:'J’assurais le support des achats dans SAP MM et de son intégration avec Coupa. Je conseillais les équipes sur les LIMS et les TMS/SCM et participais au développement de l’ERP.',
  lead:'J’ai travaillé sur le site, l’application mobile, les processus financiers et les achats. J’ai analysé les données avec SQL, Python et pandas dans JupyterHub.'
@@ -146,7 +147,7 @@ zh:{
  start:'我叫 Yakov Naimilov。',photo:'我的照片',hook:'[运奶车](milk)和[手机应用](0)有什么共同点？',answer:'我都参与过。',
  intro:'我是一名业务分析师。',companies:['达能俄罗斯','Beeline · VimpelCom','自由职业'],since:'2025 年至今',
  work:['业务系统分析师。SAP MM 二、三级支持，BPMN 流程建模，LIMS 和 TMS/SCM 咨询，ERP 开发。','高级业务分析师。移动应用开发、财务、采购与数据分析。使用 SQL、JupyterHub、Python 和 pandas。','带领团队，使用 AI 智能体，开发停车系统并为当地企业提供技术解决方案。'],
- contacts:'联系方式',download:'下载简历（PDF）',projects:'项目',all:'全部项目.txt',description:'项目介绍.txt',full:'全文',short:'30 秒',pics:['居民建议地图','所选楼栋的建议'],
+ contacts:'联系方式',download:'下载简历（PDF）',projects:'项目',description:'项目介绍.txt',full:'全文',short:'30 秒',pics:['居民建议地图','所选楼栋的建议'],
  l1:'我独立为一线支持团队建立了知识库并编写回复模板。知识库覆盖 90% 的问题，工单量减少了 50%，支持工时减少了 75%。',
  systems:'我负责 SAP MM 采购模块及其与 Coupa 集成的技术支持，为 LIMS 和 TMS/SCM 提供咨询，并参与 ERP 开发。',
  lead:'我参与网站、移动应用、财务及采购流程的工作，使用 SQL、Python 和 pandas 在 JupyterHub 中分析数据。'
@@ -230,9 +231,10 @@ document.addEventListener('click',e=>{if(e.target.closest('a,button,summary')&&!
 
 const shotUrls=bundle.screens.map(s=>makeUrl(s,'image/png'))
 const imageFiles=['map.png','ideas.png']
-const projectDir=c=>c.name+(c.items[0]===6?'/my-city/':'/projects/')
-const projectPath=k=>projectDir(companies.find(c=>c.items.includes(k)))+(k===6?'description':ids[k])+'.txt'
-const projectName=k=>k===6?language[lang].description:(lang==='ru'?rowsProject[k][0]:ids[k])+'.txt'
+const cityDir='freelance/my-city/'
+const collectionPath=c=>c.name+'/projects.txt'
+const projectPath=k=>k===6?cityDir+'description.txt':collectionPath(companies.find(c=>c.items.includes(k)))+'?project='+ids[k]
+const selectedProject=()=>new URLSearchParams(location.hash.split('?')[1]).get('project')
 function estimate(text){
  const length=lang==='zh'?text.replace(/\s/g,'').length/5:text.trim().split(/\s+/).length/3
  const s=Math.max(5,Math.round(length/5)*5),m=Math.floor(s/60),r=s%60
@@ -260,24 +262,22 @@ function fileRows(j,inside){
  const pack=copies[lang],m=pack.meta,w=language[lang]
  if(j<0)return [
  {name:'readme.txt',href:'#readme.txt',desc:m[0],icon:textIcon,Size:size(byte(readme().replace(/<[^>]+>/g,'')))},
- ...companies.map((c,i)=>({name:c.name+'/',href:'#'+c.name+'/',desc:pack.dirs[i],icon:folder,Period:i===2?w.since:c.year,Role:pack.roles[i],Size:size(byte(fullSet(c))+(i===2?bundle.screens.reduce((n,v)=>n+lengthOf(v),0):byte(workTexts(i,lang)[1].join('\n\n'))+byte(fullSet(c))))})),
+ ...companies.map((c,i)=>({name:c.name+'/',href:'#'+c.name+'/',desc:pack.dirs[i],icon:folder,Period:i===2?w.since:c.year,Role:pack.roles[i],Size:size(byte(fullSet(c))+(i===2?bundle.screens.reduce((n,v)=>n+lengthOf(v),0):byte(workTexts(i,lang)[1].join('\n\n'))))})),
  {name:'NY.jpg',href:'#NY.jpg',desc:m[1],icon:photoIcon,Size:size(lengthOf(jpg))},
  {name:'telegram.url',href:tg,desc:'@yakovnai',icon:linkIcon},
  {name:'email.url',href:'mailto:'+mail,desc:mail,icon:mailIcon},
  {name:'linkedin.url',href:li,desc:profile[lang].name,icon:linkIcon},
  {name:'CV.pdf',href:resumeUrls[lang],download:cvFile(),desc:m[2],icon:pdfIcon,Size:size(lengthOf(pdf[lang]))}
  ]
- const c=companies[j],dir=projectDir(c),city=j===2
- const projectRow=k=>({name:projectName(k),href:'#'+projectPath(k),desc:projectTitle(k,lang),icon:textIcon,...metrics(projectText(k,lang))})
- const collection={name:w.all,href:'#'+dir+'all.txt',icon:textIcon,desc:w.companies[j],...metrics(fullSet(c))}
- if(inside){
-  if(city)return [projectRow(6),...imageFiles.map((name,i)=>({name,href:'#'+dir+name,desc:w.pics[i],icon:photoIcon,Size:size(lengthOf(bundle.screens[i]))}))]
-  return [collection,...c.items.map(projectRow)]
- }
+ const c=companies[j],dir=cityDir,city=j===2
+ if(inside)return [
+  {name:w.description,href:'#'+projectPath(6),desc:projectTitle(6,lang),icon:textIcon,...metrics(projectText(6,lang))},
+  ...imageFiles.map((name,i)=>({name,href:'#'+dir+name,desc:w.pics[i],icon:photoIcon,Size:size(lengthOf(bundle.screens[i]))}))
+ ]
  if(city)return [{name:(lang==='ru'?'мой-город':'my-city')+'/',href:'#'+dir,desc:projectTitle(6,lang),icon:folder,...metrics(projectText(6,lang)),Size:size(byte(projectText(6,lang))+bundle.screens.reduce((n,v)=>n+lengthOf(v),0))}]
  return [
  {name:m[3],href:'#'+c.name+'/about.txt',desc:pack.roles[j],icon:textIcon,...metrics(workTexts(j,lang)[1].join('\n\n'))},
- {name:w.projects+'/',href:'#'+dir,desc:pack.dirs[j],icon:folder,Read:collection.Read,Size:size(byte(fullSet(c))+c.items.reduce((n,k)=>n+byte(projectText(k,lang)),0))}
+ {name:w.projects+'.txt',href:'#'+collectionPath(c),desc:pack.dirs[j],icon:textIcon,...metrics(fullSet(c))}
  ]
 }
 const fields=new Map()
@@ -308,20 +308,22 @@ function page(j,id,time,up){
   const labels=[w.short,w.full+' · '+estimate(versions[1].join(' '))]
   bar=`<div class="tabs" role="tablist" aria-label="${m[3]}">${labels.map((t,i)=>`<button id="tab${i}" role="tab" type="button" data-tab="${i}" aria-selected="${i===time}" tabindex="${i===time?0:-1}" aria-controls="reading">${t}</button>`).join('')}</div>`
   panel=` role="tabpanel" aria-labelledby="tab${time}"`
-  body=paragraphs(versions[time])+`<div class="projects">${link(w.projects+'/','#'+projectDir(c))}${list(c.items.map(projectLink))}</div>`
- }else if(id==='all.txt')body=c.items.map(k=>`<p>${projectLink(k)}<br>${projectText(k,lang)}</p>`).join('')
- else body=paragraphs([projectText(c.items.find(k=>projectPath(k).endsWith('/'+id)),lang)])
+  body=paragraphs(versions[time])+`<div class="projects">${link(w.projects+'.txt','#'+collectionPath(c))}${list(c.items.map(projectLink))}</div>`
+ }else if(id==='projects.txt'){
+  const selected=selectedProject()
+  body=c.items.map(k=>`<p id="${ids[k]}"><strong${selected===ids[k]?' class="selected"':''}>${projectTitle(k,lang)}</strong><br>${projectText(k,lang)}</p>`).join('')
+ }else body=paragraphs([projectText(6,lang)])
  return `<article><div class="filebar">${back}${bar}</div><div class="body" id="reading"${panel}>${body}</div></article>`
 }
 function render(){
- const [top,second,third]=location.hash.slice(1).split('/')
+ const [top,second,third]=location.hash.slice(1).split('?')[0].split('/')
  const j=companies.findIndex(c=>c.name===top),c=companies[j]
- const inside=!!c&&second===(j===2?'my-city':'projects')
+ const inside=j===2&&second==='my-city'
  const id=c?(inside?third:second):top
- const file=id&&fileRows(j,inside).find(f=>f.href==='#'+(c?(inside?projectDir(c):top+'/'):'')+id)
- const up=inside?'#'+projectDir(c):c?'#'+top+'/':'#/'
- const inTree=!!c||!!file,root='/yakovnai/'
- let path=inTree?link(root,'#/'):'Index of '+root
+ const file=id&&fileRows(j,inside).find(f=>f.href==='#'+(c?(inside?cityDir:top+'/'):'')+id)
+ const up=inside?'#'+cityDir:c?'#'+top+'/':'#/'
+ const inTree=!!c||!!file,root='yakovnai.ru/'
+ let path=inTree?link(root,'#/'):root
  if(c)path+=inside||file?link(top+'/','#'+top+'/'):top+'/'
  if(inside){
   const dir=fileRows(j,false).at(-1).name
@@ -345,13 +347,20 @@ function saveEntry(props){
 function restore(){
  let hash=location.hash.replace(/^#danone(?=\/|$)/,'#danone-russia')
  for(const c of companies){
-  for(const k of c.items)if(hash==='#'+c.name+'/'+ids[k])hash='#'+projectPath(k)
+  const base='#'+c.name+'/'
+  if(c.name!=='freelance'&&['projects','projects/','projects/all.txt'].includes(hash.slice(base.length))&&hash.startsWith(base)){
+   hash='#'+collectionPath(c)
+  }
+  for(const k of c.items){
+   if(hash===base+ids[k]||hash===base+'projects/'+ids[k]+'.txt')hash='#'+projectPath(k)
+  }
  }
  if(hash==='#freelance/about.txt')hash='#freelance/'
  if(hash!==location.hash)history.replaceState(history.state,'',hash)
  if(!history.state?.portfolio)saveEntry({portfolio:true,chapter:0,y:0,previous:false})
  render()
  window.scrollTo(0,history.state.y||0)
+ if(!history.state.y)document.querySelector('#reading strong.selected')?.scrollIntoView({block:'nearest'})
 }
 function visit(hash){
  saveEntry({y:scrollY})
